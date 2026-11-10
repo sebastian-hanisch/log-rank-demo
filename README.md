@@ -105,7 +105,7 @@ In ihrer Simulation hat der RMST-Test bei nicht proportionalen Hazards 89,4 bis 
 
 ## Tests
 
-`pytest tests/ -v`; die Suite hat 176 Tests (`pytest --collect-only -q tests`), die Laufzeit lag bei einer Messung bei rund 30 Sekunden, unter hoher Last des Rechners bei einigen Minuten.
+`pytest tests/ -v`; die Suite hat 178 Tests (`pytest --collect-only -q tests`), die Laufzeit lag bei einer Messung bei rund 30 Sekunden, unter hoher Last des Rechners bei einigen Minuten.
 
 - **Kern** (`test_core.py`): Kopie der Tests der Vorlage zu den kopierten Funktionen (Handbeispiele mit Brüchen, Randfälle, SplitMix64-Referenzwert).
 - **Einheiten** (`test_algorithm.py`): Log-Rank-Tabelle in Brüchen am Handbeispiel und an zwei weiteren von Hand gerechneten Beispielen, Permutationstest, Fläche zwischen den Kurven mit Kreuzung von Hand, Eingabe von Hand.

@@ -326,7 +326,7 @@ $$\hat\mu(\tau) = \int_0^{\tau} \hat S(t)\, dt$$
 
 $$\widehat{\operatorname{Var}}\,\hat\mu(\tau) = \sum_{t_j < \tau} \left(\int_{t_j}^{\tau} \hat S(t)\, dt\right)^2 \frac{d_j}{n_j (n_j - d_j)}$$
 
-$$z = \frac{\hat\mu_B(\tau) - \hat\mu_A(\tau)}{\sqrt{\widehat{\operatorname{Var}}\,\hat\mu_A(\tau) + \widehat{\operatorname{Var}}\,\hat\mu_B(\tau)}}, \qquad |z| > 1{,}96 \text{ heißt Befund (5 %)}$$
+$$z = \frac{\hat\mu_B(\tau) - \hat\mu_A(\tau)}{\sqrt{\widehat{\operatorname{Var}}\,\hat\mu_A(\tau) + \widehat{\operatorname{Var}}\,\hat\mu_B(\tau)}}, \qquad |z| > 1{,}96 \text{ heißt Befund (5 \%)}$$
 
 Terme mit $n_j = d_j$ fehlen in der Summe ($\hat S = 0$ danach). Nach der letzten Beobachtung wird $\hat S$ konstant fortgeschrieben.
 
