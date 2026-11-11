@@ -1,10 +1,9 @@
 # Log-Rank und mittlere Lebenszeit: Kurven vergleichen – Streamlit-Demo
 
-<!-- Nach dem Deploy hier direkt den Live-Link einsetzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-log-rank-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-log-rank-demo.streamlit.app/)**
 
-Interaktive Demo zum **Vergleich zweier Überlebenskurven**. **Zweites Stück der Konzepte-Linie „Überlebenszeit“** im Portfolio von [Sebastian Hanisch](https://sebastianhanisch.net)
-(Operations Research und Machine Learning), Kind von [kaplan-meier-demo](https://github.com/sebastian-hanisch/kaplan-meier-demo) (Stück 1: zensierte Zeiten lesen). Das Vehikel der Linie ist die
+Interaktive Demo zum **Vergleich zweier Überlebenskurven**. **Zweite Demo der Konzepte-Linie „Überlebenszeit“** im Portfolio von [Sebastian Hanisch](https://sebastianhanisch.net)
+(Operations Research und Machine Learning), Kind von [kaplan-meier-demo](https://github.com/sebastian-hanisch/kaplan-meier-demo) (Demo 1 der Linie: zensierte Zeiten lesen). Das Vehikel der Linie ist die
 **Verweilzeit eines Containers** bis zur Abholung; zensiert ist, wer am Ende des Beobachtungsfensters noch nicht abgeholt ist. Hier kommt die Frage dazu, die jeder Vergleich stellt, nur mit zensierten Daten:
 **Unterscheiden sich zwei Gruppen vom Zufall her?** Die gleiche Frage ohne Zensierung behandeln [ab-test-demo](https://github.com/sebastian-hanisch/ab-test-demo) und
 [permutation-test-demo](https://github.com/sebastian-hanisch/permutation-test-demo). Alle Daten sind simuliert (SplitMix64, feste Zufalls-Seeds).
@@ -15,22 +14,22 @@ Interaktive Demo zum **Vergleich zweier Überlebenskurven**. **Zweites Stück de
 
 Findet der **Log-Rank-Test** einen Unterschied, den es gibt, wenn sich die Hazards der beiden Gruppen **kreuzen**? Und der **Test der mittleren Lebenszeit bis τ** (RMST, Fläche unter der Kaplan–Meier-Kurve bis τ):
 Wie hängt sein Befund vom gewählten τ ab, und was passiert, wenn man τ nach den Daten wählt? Wer erklären will, warum ein einzelnes Hazard-Verhältnis bei Kreuzung nichts aussagt, findet das in
-[proportionalitaet-demo](https://github.com/sebastian-hanisch/proportionalitaet-demo) (Stück 5) und [hazard-verhaeltnis-demo](https://github.com/sebastian-hanisch/hazard-verhaeltnis-demo) (Stück 6).
+[proportionalitaet-demo](https://github.com/sebastian-hanisch/proportionalitaet-demo) (Demo 5 der Linie) und [hazard-verhaeltnis-demo](https://github.com/sebastian-hanisch/hazard-verhaeltnis-demo) (Demo 6 der Linie).
 
-## Befunde und Korrekturen gegenüber dem Plan
+## Befunde und Korrekturen gegenüber der ersten Messung
 
-Der Plan (Phase 0, Messungen mit numpy-Zufall und 200 Läufen) und diese Demo (SplitMix64, 1000 Läufe je Zelle, Zufalls-Seeds 20000 bis 20999) messen dasselbe in denselben Welten mit anderen Zufallszahlen; **es gilt die Zahl dieser Demo**.
+Vormessung = eine erste, schnelle Messung vor dem Bau der Demo, mit dem Zufallsgenerator von NumPy und 200 Läufen. Sie und diese Demo (SplitMix64, 1000 Läufe je Zelle, Zufalls-Seeds 20000 bis 20999) messen dasselbe in denselben Welten mit anderen Zufallszahlen; **es gilt die Zahl dieser Demo**.
 
-- **Kreuzung, Log-Rank:** 40,9 % statt 46,0 % bzw. 42,5 % der Vormessung (`out_uz_v1_bis_v8.txt`, `out_uz_v12_bis_v15.txt`, je 200 Läufe, Fehler rund 3,5 Prozentpunkte). Gegenprobe mit 2000 Läufen und anderen Zufalls-Seeds: 41,1 %.
-- **Kreuzung, mittlere Lebenszeit bei τ = 15:** 58,5 % statt 63,5 % (Vormessung V15) bzw. 62,5 % (V17). Die Zahl hängt stark am τ (siehe Tabelle unten); die **63,5 % der Vormessung gelten nur für τ = 15 Tage** und stehen in dieser Demo nur mit dem τ.
-- **τ nach den Daten gewählt:** 13,2 % statt 16,0 % der Vormessung V17 (200 Läufe, Fehler rund 2,6 Prozentpunkte); Gegenprobe mit 2000 Läufen 12,8 %. In den zwölf Zellen mit gleichen Gruppen liegt der Wert zwischen 9,3 und 17,4 %.
-- **Gleiche Gruppen, Niveau:** Test der mittleren Lebenszeit je τ des Rasters 4,6 bis 7,4 % (Plan: 6,0 bis 8,0 %); der größte Wert liegt 2,4 Prozentpunkte über dem Soll von 5 % (30 bis 200 Container je Gruppe).
-- **Neu gegenüber dem Plan:** (1) Das **Standard-τ** ist das **Ende des Beobachtungsfensters**, vor der Auswertung festgelegt (Plan-Entscheidung Z5). Es liegt per Konstruktion hinter der größten Beobachtungszeit beider Gruppen (die Zensierzeit ist auf (0, Fensterende) gleichverteilt);
+- **Kreuzung, Log-Rank:** 40,9 % statt 46,0 % bzw. 42,5 % der Vormessung (zwei Messungen der Vormessung mit je 200 Läufen, Fehler rund 3,5 Prozentpunkte). Gegenprobe mit 2000 Läufen und anderen Zufalls-Seeds: 41,1 %.
+- **Kreuzung, mittlere Lebenszeit bei τ = 15:** 58,5 % statt 63,5 % bzw. 62,5 % der Vormessung (zwei Zellen der Vormessung). Die Zahl hängt stark am τ (siehe Tabelle unten); die **63,5 % der Vormessung gelten nur für τ = 15 Tage** und stehen in dieser Demo nur mit dem τ.
+- **τ nach den Daten gewählt:** 13,2 % statt 16,0 % der Vormessung (200 Läufe, Fehler rund 2,6 Prozentpunkte); Gegenprobe mit 2000 Läufen 12,8 %. In den zwölf Zellen mit gleichen Gruppen liegt der Wert zwischen 9,3 und 17,4 %.
+- **Gleiche Gruppen, Niveau:** Test der mittleren Lebenszeit je τ des Rasters 4,6 bis 7,4 % (Vormessung: 6,0 bis 8,0 %); der größte Wert liegt 2,4 Prozentpunkte über dem Soll von 5 % (30 bis 200 Container je Gruppe).
+- **Neu gegenüber der ersten Messung:** (1) Das **Standard-τ** ist das **Ende des Beobachtungsfensters**, vorab festgelegt. Es liegt per Konstruktion hinter der größten Beobachtungszeit beider Gruppen (die Zensierzeit ist auf (0, Fensterende) gleichverteilt);
   die Fläche dahinter ist fortgeschrieben (Konvention des Kerns). (2) Das Ergebnis hängt am **Beobachtungsfenster**: Bei 10 Tagen erkennt weder der Log-Rank-Test (7,4 %) noch der Test bei Standard-τ (6,4 %) die Kreuzung, bei einem τ von 1,5 Tagen dagegen 100 %.
   (3) Die **wahre** Differenz der mittleren Lebenszeit wechselt mit τ das Vorzeichen (bei τ = 3 Tage −0,57, bei τ = 20 Tage +2,72 Tage), weil sich die Kurven kreuzen; der Test verwirft bei beiden τ (99,8 % bzw. 84,2 % der Läufe), mit entgegengesetztem Vorzeichen der Differenz.
-  (4) Der Plan sagt, der Log-Rank-Test sei bei einem über die ganze Zeit gültigen Hazard-Verhältnis am stärksten; das ist eine Aussage der Literatur, die diese Demo nicht misst. Gemessen ist hier nur, dass in allen zwölf proportionalen Zellen kein τ des Rasters den Log-Rank-Test um mehr als 2,2 Prozentpunkte übertrifft.
-  (5) Das Handbeispiel bekommt den **exakten Permutations-p-Wert** 0,6 neben den p-Wert der χ²-Näherung 0,486 (Orakel A1 der Planung hatte ihn gerechnet).
-- **Welt:** Die Linie rechnet sonst mit lognormaler Verweilzeit (Median 4 Tage, σ = 0,9). Dieses Stück nutzt Weibull-Verteilungen, weil sich mit ihnen gleiche, proportionale (gleiche Form, andere Skala) und sich kreuzende Hazards (verschiedene Formen) in geschlossener Form festlegen lassen; die Welten sind keine Abbildung echter Containerdaten.
+  (4) Üblich ist die Aussage, der Log-Rank-Test sei bei einem über die ganze Zeit gültigen Hazard-Verhältnis am stärksten; das ist eine Aussage der Literatur, die diese Demo nicht misst. Gemessen ist hier nur, dass in allen zwölf proportionalen Zellen kein τ des Rasters den Log-Rank-Test um mehr als 2,2 Prozentpunkte übertrifft.
+  (5) Das Handbeispiel bekommt den **exakten Permutations-p-Wert** 0,6 neben den p-Wert der χ²-Näherung 0,486 (ein unabhängig geschriebenes Orakel hat ihn nachgerechnet).
+- **Welt:** Die Linie rechnet sonst mit lognormaler Verweilzeit (Median 4 Tage, σ = 0,9). Diese Demo nutzt Weibull-Verteilungen, weil sich mit ihnen gleiche, proportionale (gleiche Form, andere Skala) und sich kreuzende Hazards (verschiedene Formen) in geschlossener Form festlegen lassen; die Welten sind keine Abbildung echter Containerdaten.
 - **Voreinstellung:** Der Zufalls-Seed 15 ist ein typischer Fall der Kreuzungswelt und nicht der erste passende: Dort findet der Log-Rank-Test nichts (p = 0,228), der Test der mittleren Lebenszeit bei τ = 20 Tagen einen Unterschied (p = 0,002). Das ist kein seltener Ausgang: In der Standardzelle findet der Log-Rank-Test in 59,1 % der Läufe nichts, der Test der mittleren Lebenszeit bei τ = 20 Tagen in 84,2 % der Läufe etwas.
 
 ## Modell
@@ -97,10 +96,10 @@ In ihrer Simulation hat der RMST-Test bei nicht proportionalen Hazards 89,4 bis 
 
 ## Bewusst nicht umgesetzt
 
-- **MaxCombo, Fleming–Harrington und andere gewichtete Log-Rank-Tests:** nicht gemessen, nicht Teil des Stücks. Ein Hinweis auf eine Warnung vor MaxCombo bei sich kreuzenden Kurven stammt aus einem Suchtreffer, nicht aus einer gelesenen Quelle, und bekommt hier keine Zahl.
-- **Mehr als zwei Gruppen, Eintrittszeiten, Merkmale:** dafür Cox-Regression und die Stücke zu verzögertem Eintritt der Linie.
-- **Ein eigenes Stück für den Test der mittleren Lebenszeit:** er steckt in diesem Stück (Plan-Entscheidung Z2).
-- **Kausale Deutung des Hazard-Verhältnisses und der Streit darum:** Thema von Stück 6.
+- **MaxCombo, Fleming–Harrington und andere gewichtete Log-Rank-Tests:** nicht gemessen, nicht Teil dieser Demo. Ein Hinweis auf eine Warnung vor MaxCombo bei sich kreuzenden Kurven stammt aus einem Suchtreffer, nicht aus einer gelesenen Quelle, und bekommt hier keine Zahl.
+- **Mehr als zwei Gruppen, Eintrittszeiten, Merkmale:** dafür Cox-Regression und die Demos zu verzögertem Eintritt der Linie.
+- **Eine eigene Demo für den Test der mittleren Lebenszeit:** er steckt in dieser Demo.
+- **Kausale Deutung des Hazard-Verhältnisses und der Streit darum:** Thema von Demo 6 der Linie.
 - **Eigene Daten hochladen:** nicht vorgesehen; nur das Handbeispiel (Experiment 1) nimmt Zeiten von Hand entgegen.
 
 ## Tests
@@ -123,7 +122,7 @@ In ihrer Simulation hat der RMST-Test bei nicht proportionalen Hazards 89,4 bis 
 | `.gitignore` | venv, Caches, Streamlit-Secrets |
 | `.streamlit/config.toml` | Streamlit-Einstellungen (keine Nutzungsstatistik) |
 | `app.py` | Streamlit-App: Ergebnis, Kernfrage, vier Experimente, Grenzen, Formeln |
-| `lrk_core.py` | Kopie aus der Vorlage der Linie: SplitMix64, Eingabeprüfung, Kaplan–Meier, mittlere Lebenszeit mit Varianz, Log-Rank, RMST-Test |
+| `lrk_core.py` | Kopie des gemeinsamen Kerns `uz_core.py` der Überlebenszeit-Linie (Stand 2026-11-10): SplitMix64, Eingabeprüfung, Kaplan–Meier, mittlere Lebenszeit mit Varianz, Log-Rank, RMST-Test |
 | `lrk_algorithm.py` | Log-Rank-Tabelle in Brüchen, Permutationstest, Test über mehrere τ, Fläche zwischen den Kurven, Studie |
 | `lrk_scenario.py` | Die drei Welten, Simulation, wahre mittlere Lebenszeit |
 | `lrk_evaluation.py` | Einstellungen, Auswertung, Formate, Lesen der eingefrorenen Messung, alle Verdikte |
@@ -160,4 +159,4 @@ Gebaut mit Streamlit, Plotly, pandas, NumPy und fpdf2.
 
 ---
 
-Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html).
+Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zur Reihe: [Überlebenszeit: zensierte Zeiten lesen](https://sebastianhanisch.net/konzepte-ueberlebenszeit.html).

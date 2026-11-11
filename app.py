@@ -1,7 +1,7 @@
 """Log-Rank und mittlere Lebenszeit: Kurven vergleichen - interaktive Konzept-Demo
 Sebastian Hanisch - Operations Research und Machine Learning
 
-Zweites Stück der Linie „Überlebenszeit“: zwei Kaplan–Meier-Kurven vergleichen (Log-Rank-Test) und die mittlere Lebenszeit bis τ vergleichen (RMST-Test).
+Zweite Demo der Linie „Überlebenszeit“: zwei Kaplan–Meier-Kurven vergleichen (Log-Rank-Test) und die mittlere Lebenszeit bis τ vergleichen (RMST-Test).
 Aufbau und Regeln stehen im DEMO-PLAYBOOK.md (§2).
 
 Lauffähig mit: streamlit run app.py
@@ -61,7 +61,7 @@ st.markdown(
 Zwei Gruppen von Containern, gemessen wird die **Zeit bis zur Abholung**; wer am Ende des Beobachtungsfensters noch nicht abgeholt ist, ist **zensiert**. Der **Log-Rank-Test** fragt, ob sich die beiden
 Kaplan–Meier-Kurven vom Zufall her unterscheiden; für ein Hazard-Verhältnis, das über die ganze Zeit gilt, wird er üblicherweise gewählt. **Kreuzen sich die Kurven**, heben sich seine Beiträge teilweise auf. Der **Test der mittleren Lebenszeit
 bis τ** (RMST) fragt etwas anderes, nämlich nach der Fläche zwischen den Kurven; ob er die Kreuzung erkennt, hängt am gewählten τ, und ein nach den Daten gewähltes τ verfälscht das Niveau.
-Zweites Stück der Linie „Überlebenszeit“; die Kaplan–Meier-Kurve selbst steht im ersten Stück, [kaplan-meier-demo]({REPO}/kaplan-meier-demo). Alle Daten sind simuliert.
+Zweite Demo der Linie „Überlebenszeit“; die Kaplan–Meier-Kurve selbst steht in der ersten Demo, [kaplan-meier-demo]({REPO}/kaplan-meier-demo). Alle Daten sind simuliert.
 
 Weiter unten: vier **🔬 Experimente**, **🚧 Wo die Annahmen enden**, **⚠️ Annahmen, Grenzen und bekannte Probleme** und der Expander **📐 Mathematische Formulierung**.
 """
@@ -351,5 +351,5 @@ st.markdown("---")
 st.caption(
     "Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – "
     "Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). "
-    "Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html)."
+    "Mehr zur Reihe: [Überlebenszeit: zensierte Zeiten lesen](https://sebastianhanisch.net/konzepte-ueberlebenszeit.html)."
 )

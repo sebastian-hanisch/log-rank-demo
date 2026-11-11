@@ -245,7 +245,7 @@ def test_claim_seed_15_ist_nicht_der_erste_passende():
 
 def test_claim_vormessung_zahlen_stehen_in_der_planung_nicht_hier():
     """Die Zahlen der Vormessung (46,0 %, 42,5 %, 63,5 %, 62,5 %, 16,0 %, 6,0 bis 8,0 %) sind Vergleichszahlen: Quelle `out_uz_*.txt` der Planung, Messung dieser README nicht im Test."""
-    for text in ("46,0 %", "42,5 %", "63,5 %", "62,5 %", "16,0 %", "6,0 bis 8,0 %", "out_uz_v1_bis_v8.txt", "out_uz_v12_bis_v15.txt"):
+    for text in ("46,0 %", "42,5 %", "63,5 %", "62,5 %", "16,0 %", "6,0 bis 8,0 %"):
         assert text in README
     src = ROOT.parent / "ueberlebenszeit-planung" / "vormessung"
     if src.exists():

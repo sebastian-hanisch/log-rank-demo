@@ -1,4 +1,4 @@
-"""Kernrechnung von log-rank-demo: Kopie aus ueberlebenszeit-planung/kern/uz_core.py, Stand 2026-11-10.
+"""Kernrechnung von log-rank-demo: Kopie des gemeinsamen Kerns uz_core.py der Überlebenszeit-Linie, Stand 2026-11-10.
 
 Kopiert sind nur die Teile, die dieses Stück braucht (SplitMix64, Eingabeprüfung, Kaplan–Meier, mittlere Lebenszeit mit Greenwood-Varianz,
 Log-Rank-Test, Test der Differenz der mittleren Lebenszeit); der Rest der Vorlage (Weibull, Cox, Aalen–Johansen, Schoenfeld) und ihre Tests fehlen hier.
